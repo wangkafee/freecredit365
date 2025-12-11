@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NewRegisterFree 风格模板 — 示例</title>
+  <style>
+    /* 重置 & 基础 */
+    *{box-sizing:border-box}
+    :root{--bg:#f4f6f7;--card:#ffffff;--accent:#1f8b4c;--muted:#666}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#111}
+
+    /* 顶部横幅 */
+    header{background:linear-gradient(180deg,#e9f7ee,transparent);padding:18px 0;border-bottom:4px solid rgba(0,0,0,0.03)}
+    .container{max-width:1180px;margin:0 auto;padding:0 16px}
+    .topbar{display:flex;align-items:center;gap:14px}
+    .brand{font-weight:800;color:#0b662b}
+    .search{margin-left:auto}
+    .search input{padding:8px 12px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);min-width:220px}
+
+    /* Grid */
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:28px 0}
+    .card{background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 6px 18px rgba(16,24,40,0.06);display:flex;flex-direction:column}
+    .banner{height:150px;background:#ddd center/cover no-repeat}
+    .card-body{padding:12px 14px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+    .title{font-weight:700;margin:6px 0 10px}
+    .subtitle{color:var(--muted);font-size:13px}
+    .btn{display:inline-block;background:var(--accent);color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700;text-align:center}
+
+    /* 右侧浮动栏 */
+    .float-area{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:60}
+    .float-btn{width:52px;height:52px;border-radius:12px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(2,6,23,0.08);cursor:pointer;border:1px solid rgba(0,0,0,0.04)}
+    .float-btn img{width:30px;height:30px}
+
+    /* 响应式 */
+    @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media (max-width:800px){.grid{grid-template-columns:repeat(2,1fr)} .search input{min-width:140px}}
+    @media (max-width:520px){.grid{grid-template-columns:1fr} .brand{font-size:16px} .search{display:none} .topbar{gap:8px}}
+
+    /* 小细节 */
+    .tag{background:rgba(0,0,0,0.06);padding:6px 8px;border-radius:6px;font-size:12px;display:inline-block}
+    .card-footer{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">⬇️ NEWREGISTERFREE / 示例站</div>
+        <div class="tag">VVIP BET ACCEPTED</div>
+        <div class="search">
+          <input id="searchInput" placeholder="搜索优惠或站点（试试：RM20）" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 页面说明 -->
+    <section style="margin-top:18px;">
+      <h2 style="margin:6px 0 0">最新优惠</h2>
+      <p style="color:var(--muted);margin:6px 0 0;font-size:14px">以下为卡片示例 — 替换图片与文字即可</p>
+    </section>
+
+    <!-- 卡片网格 -->
+    <section class="grid" id="cardGrid">
+      <!-- 卡片示例：复制 .card 并替换 data-* 内容快速生成 -->
+
+      <!-- Card 1 -->
+      <article class="card" data-title="New Register Free RM 20" data-site="SCRPLAY">
+        <div class="banner" style="background-image:url('https://via.placeholder.com/600x300.png?text=SCRPLAY+RM20');"></div>
+        <div class="card-body">
+          <div>
+            <div class="title">New Register Free RM 20</div>
+            <div class="subtitle">SCRPLAY — 免费注册拿 RM20</div>
+          </div>
+          <div class="card-footer">
+            <a class="btn" href="#" onclick="return false">Claim Now</a>
+            <div style="font-size:12px;color:var(--muted)">New</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="card" data-title="New Register Free RM 5" data-site="AbangSpin">
+        <div class="banner" style="background-image:url('https://via.placeholder.com/600x300.png?text=AbangSpin+RM5');"></div>
+        <div class="card-body">
+          <div>
+            <div class="title">New Register Free RM 5</div>
+            <div class="subtitle">AbangSpin — 新会员优惠</div>
+          </div>
+          <div class="card-footer">
+            <a class="btn" href="#" onclick="return false">Join AbangSpin</a>
+            <div style="font-size:12px;color:var(--muted)">HOT</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="card" data-title="New Register Free RM20" data-site="1ROKOK">
+        <div class="banner" style="background-image:url('https://via.placeholder.com/600x300.png?text=1ROKOK+RM20');"></div>
+        <div class="card-body">
+          <div>
+            <div class="title">New Register Free RM20</div>
+            <div class="subtitle">1ROKOK — 快速领取</div>
+          </div>
+          <div class="card-footer">
+            <a class="btn" href="#" onclick="return false">Join 1ROKOK</a>
+            <div style="font-size:12px;color:var(--muted)">NEW</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="card" data-title="New Register Free RM 20" data-site="Rezeki66">
+        <div class="banner" style="background-image:url('https://via.placeholder.com/600x300.png?text=Rezeki66+RM20');"></div>
+        <div class="card-body">
+          <div>
+            <div class="title">New Register Free RM 20</div>
+            <div class="subtitle">Rezeki66 — 每日奖励</div>
+          </div>
+          <div class="card-footer">
+            <a class="btn" href="#" onclick="return false">Claim Now</a>
+            <div style="font-size:12px;color:var(--muted)">DAILY</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 你可以复制上面的结构继续添加更多卡片 -->
+
+    </section>
+  </main>
+
+  <!-- 右侧浮动按钮群 -->
+  <div class="float-area">
+    <div class="float-btn" title="联系客服" onclick="openChat()"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%23333' d='M12 3C7 3 3 6.7 3 11c0 1.9.7 3.6 1.9 5L4 21l5-1.6c1.2.3 2.4.6 3.8.6 5 0 9-3.7 9-8.9S17 3 12 3z'/></svg>" alt="chat"></div>
+    <div class="float-btn" title="视频" onclick="openVideo()"><img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><path fill='%231f8b4c' d='M17 10.5V7c0-1.1-.9-2-2-2H5C3.9 5 3 5.9 3 7v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2v-3.5l4 4v-11l-4 4z'/></svg>" alt="video"></div>
+    <div class="float-btn" title="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</div>
+  </div>
+
+  <script>
+    // 简单的搜索功能：实时过滤卡片
+    const input = document.getElementById('searchInput');
+    input.addEventListener('input', function(){
+      const q = this.value.trim().toLowerCase();
+      document.querySelectorAll('#cardGrid .card').forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        const site = card.dataset.site.toLowerCase();
+        card.style.display = (title.includes(q) || site.includes(q)) ? '' : 'none';
+      });
+    });
+
+    // 示例交互：打开客服（这里你可以换成真实链接）
+    function openChat(){
+      window.open('https://wa.me/60123456789','_blank');
+    }
+    function openVideo(){
+      window.open('https://youtube.com','_blank');
+    }
+  </script>
+</body>
+</html>
